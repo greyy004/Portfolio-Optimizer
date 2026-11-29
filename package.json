@@ -1,0 +1,13 @@
+{
+  "name": "secluva-portfolio-optimizer",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently -n server,client \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "test:server": "npm test --prefix server",
+    "lint:client": "npm run lint --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

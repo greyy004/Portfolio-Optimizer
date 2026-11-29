@@ -1,0 +1,670 @@
+.page {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+}
+
+.wrap {
+  width: min(100% - 2 * clamp(20px, 5vw, 80px), 1280px);
+  margin: 0 auto;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+}
+.navInner {
+  composes: wrap;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+.navLinks {
+  display: flex;
+  gap: 32px;
+}
+.navLinks a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+}
+.navLinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  transition: width var(--m-in) var(--m-ease);
+}
+.navLinks a:hover::after,
+.navLinks a:focus-visible::after {
+  width: 100%;
+}
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.navSecondary {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  .navLinks {
+    display: none;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--m-in) var(--m-ease);
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.arrow {
+  transition: transform var(--m-in) var(--m-ease);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+.ctaSecondary {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+}
+
+/* ---------- Hero ---------- */
+.heroSection {
+  /* The one dark, authoritative "first impression" section. Orange stays the single accent;
+     the chart/result cards below are deliberately fixed-light regardless of section (see
+     .window), so they read as a lit device against this dark backdrop. Full-bleed: .hero below
+     only constrains the content width, same pattern as every other section's .wrap. */
+  background: var(--navy);
+  --ink: var(--white);
+  --muted: rgba(255, 255, 255, 0.7);
+  --line: rgba(255, 255, 255, 0.15);
+}
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 480px) 1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+  padding: calc(72px + 64px) clamp(20px, 5vw, 80px) 64px;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: calc(72px + 32px);
+  }
+}
+
+.heroText > * {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.heroText.entered > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 520ms var(--m-ease-enter), transform 520ms var(--m-ease-enter);
+}
+.heroText.entered > *:nth-child(1) { transition-delay: 0ms; }
+.heroText.entered > *:nth-child(2) { transition-delay: 60ms; }
+.heroText.entered > *:nth-child(3) { transition-delay: 120ms; }
+.heroText.entered > *:nth-child(4) { transition-delay: 180ms; }
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 44ch;
+  margin: 0 0 32px;
+}
+.ctaRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.proof {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.heroArt {
+  position: relative;
+  opacity: 0;
+  transform: scale(0.98);
+}
+.heroArt.entered {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 900ms var(--m-ease-enter), transform 900ms var(--m-ease-enter);
+}
+
+/* Fixed-light device mockups: these read as a lit screen regardless of which section they sit
+   in (navy hero, white chart section), so they intentionally do NOT use the section-relative
+   --paper/--ink/--muted/--line tokens — always alabaster/white/black, never inverted. */
+.window {
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.windowBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  background: var(--alabaster);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+}
+.windowLabel {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.55);
+}
+.windowBody {
+  padding: 20px;
+  background: var(--white);
+}
+
+.resultCard {
+  position: absolute;
+  left: -24px;
+  bottom: -28px;
+  width: 232px;
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 12px 32px var(--shadow);
+}
+@media (max-width: 860px) {
+  .resultCard {
+    left: 12px;
+    bottom: -20px;
+  }
+}
+.resultLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.55);
+  margin: 0 0 10px;
+}
+.resultRow {
+  display: grid;
+  grid-template-columns: 36px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--black);
+}
+.resultRow:last-child {
+  margin-bottom: 0;
+}
+.resultTrack {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--alabaster);
+  overflow: hidden;
+}
+.resultFill {
+  display: block;
+  height: 100%;
+  width: var(--pct);
+  background: var(--orange);
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fillBar 500ms var(--m-ease-enter) forwards;
+  animation-delay: var(--delay);
+}
+@media (prefers-reduced-motion: reduce) {
+  .resultFill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+@keyframes fillBar {
+  to {
+    transform: scaleX(1);
+  }
+}
+.resultPct {
+  text-align: right;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Chart ---------- */
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.axis {
+  stroke: rgba(0, 0, 0, 0.12);
+  stroke-width: 1;
+}
+
+/* Entrance choreography: the area fill settles in first, the curve draws itself on
+   (stroke-dashoffset, length measured at runtime via getTotalLength), the sampled points land
+   in a short stagger, and the recommended mix arrives last with a soft pulsing halo -- the
+   visual order mirrors the product's own "compute, then recommend" sequence. */
+.frontierArea {
+  opacity: 0;
+  transition: opacity 700ms var(--m-ease-enter) 550ms;
+}
+.chart.inView .frontierArea {
+  opacity: 1;
+}
+
+.frontierLine {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* 1000 comfortably exceeds this curve's rendered length at this viewBox scale, so one dash
+     segment covers the whole path -- no need to measure the exact length at runtime. Dashoffset
+     starts equal to it (fully hidden) and only the .inView class flip changes the target, which
+     is what lets the declared transition actually interpolate it (a per-render inline style
+     number on this property does not reliably transition). */
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 1100ms var(--m-ease-enter) 400ms;
+}
+.chart.inView .frontierLine {
+  stroke-dashoffset: 0;
+}
+
+.frontierDot {
+  fill: var(--navy);
+  opacity: 0;
+  transform: scale(0.3);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 320ms var(--m-ease-enter), transform 320ms var(--m-ease-enter);
+  transition-delay: var(--dot-delay, 0ms);
+}
+.chart.inView .frontierDot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.recommendedHalo {
+  fill: var(--orange);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.chart.inView .recommendedHalo {
+  /* One pulse, then rest -- draws the eye to the recommendation once without becoming an
+     unstoppable looping animation (WCAG 2.2.2: auto-animating content past a few seconds needs
+     a way to stop; finishing on its own satisfies that without adding a control). */
+  animation: haloPulse var(--m-cycle) ease-out 1150ms 1;
+}
+
+.recommendedDot {
+  fill: var(--orange);
+  stroke: var(--white);
+  stroke-width: 2;
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 360ms var(--m-ease-enter) 1050ms, transform 360ms var(--m-ease-enter) 1050ms;
+}
+.chart.inView .recommendedDot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes haloPulse {
+  0% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frontierArea,
+  .frontierLine,
+  .frontierDot,
+  .recommendedDot {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .recommendedHalo {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.axisLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Chart section ---------- */
+.chartSection {
+  padding: 120px clamp(20px, 5vw, 80px) 72px;
+}
+.chartSection .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .chartSection .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+.chartSplitText h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+}
+.chartSplitText p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 48ch;
+}
+.windowTall {
+  composes: window;
+}
+.legend {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legendDotFrontier,
+.legendDotRecommended {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.legendDotFrontier {
+  background: var(--muted);
+}
+.legendDotRecommended {
+  background: var(--accent);
+}
+
+/* ---------- Steps ---------- */
+.steps {
+  padding: 72px clamp(20px, 5vw, 80px) 72px;
+  /* Alabaster, not white — this section's cards need to be white to pop off it, so --surface
+     (the card color) is overridden to white here instead of its usual alabaster default. */
+  background: var(--alabaster);
+  --surface: var(--white);
+}
+.steps h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  margin: 0 0 48px;
+}
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 760px) {
+  .stepGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px 24px;
+  transition: transform var(--m-in) var(--m-ease);
+}
+.step:hover {
+  transform: translateY(-2px);
+}
+.stepIcon {
+  margin-bottom: 20px;
+}
+.step h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+.step p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  padding: 72px clamp(20px, 5vw, 80px) 96px;
+}
+.faq h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  margin: 0 0 40px;
+}
+.faqList {
+  display: grid;
+  gap: 28px;
+  max-width: 760px;
+}
+.faqItem h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.faqItem p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- Close + footer ---------- */
+/* .closing is just a grouping wrapper now; the two bands below carry the actual color and the
+   deliberate orange->black handoff reads as its own strong section boundary, so neither band
+   needs an extra hairline border on top of that. */
+.closing {
+  /* empty on purpose */
+}
+.ctaBand {
+  /* The one place orange is allowed to be a background, not just an accent -- the single
+     highest-impact CTA moment on the page. */
+  background: var(--orange);
+  --ink: var(--black);
+  --muted: rgba(0, 0, 0, 0.7);
+}
+.ctaBand .btn {
+  /* The default .btn is orange-bg/black-text, which would be invisible painted on an
+     already-orange band -- invert it here to black-bg/white-text instead. */
+  --accent: var(--black);
+  --accent-ink: var(--white);
+}
+.close {
+  position: relative;
+  padding: 56px 0;
+  overflow: hidden;
+}
+.closeWatermark {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 420px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .closeWatermark {
+    display: none;
+  }
+}
+.closeText {
+  position: relative;
+  max-width: 520px;
+}
+.closeText h2 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(28px, 3.2vw, 40px);
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+.closeText p {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.footerBand {
+  /* True black, not navy -- the floor of the page. Reserved for this and the Portfolio-style
+     gallery moments only (this app has no gallery section), so it stays a deliberate accent
+     tone rather than a generic dark fallback. */
+  background: var(--black);
+  --ink: var(--white);
+  --muted: rgba(255, 255, 255, 0.7);
+}
+.footerBand .directoryCol a:hover {
+  color: var(--orange);
+}
+
+.directory {
+  display: flex;
+  gap: 80px;
+  padding: 40px 0;
+}
+.directoryCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.directoryCol h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.directoryCol a {
+  font-size: 14.5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.directoryCol a:hover {
+  text-decoration: underline;
+}
+
+.legal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}

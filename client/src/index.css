@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  /* Raw palette (swapped in on request) — the only 5 colors this design uses. Every semantic
+     token below resolves to one of these, or an opacity/color-mix variant of one. */
+  --black: #000000;
+  --navy: #14213d;
+  --orange: #fca311;
+  --alabaster: #e5e5e5;
+  --white: #ffffff;
+
+  /* Semantic tokens, base (light-section) values. Sections with their own tone — the hero, the
+     CTA band, the footer — override the --ink/--muted/--surface/--line/--accent-ink group
+     locally (see Landing.module.css); .page itself stays on these base values. This is a fixed
+     multi-tone layout, not a light/dark theme, so there's deliberately no
+     prefers-color-scheme override here anymore — the rhythm (white/navy/alabaster/orange/black)
+     is a design decision, not something that should re-invert on the visitor's OS setting.
+  */
+  --paper: var(--white);
+  --ink: var(--black);
+  /* Navy at 70% opacity over white reaches 5.94:1 (plain navy at full strength would read as
+     almost as strong as --ink, defeating the point of a secondary tone). */
+  --muted: rgba(20, 33, 61, 0.7);
+  --surface: var(--alabaster);
+  --line: rgba(0, 0, 0, 0.12);
+  --on-ink: var(--white);
+  --accent: var(--orange);
+  /* White text on orange only reaches 2.02:1 -- fails badly. Black passes at 10.39:1. */
+  --accent-ink: var(--black);
+  --shadow: rgba(0, 0, 0, 0.15);
+
+  /* Dealt type pairing "urbanist" */
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+
+  /* Motion tokens (motion.md) */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-cycle: 3.2s;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
